@@ -91,6 +91,7 @@
     var closeBtn = lb.querySelector('.lb-close');
     var current = 0;
     var opener = null;
+    var all = items;
 
     var show = function (i) {
       current = (i + items.length) % items.length;
@@ -101,9 +102,11 @@
       lbCap.textContent = el.getAttribute('data-caption') || '';
       lbCount.textContent = (current + 1) + ' / ' + items.length;
     };
-    var open = function (i) {
+    var open = function (el) {
       opener = document.activeElement;
-      show(i);
+      /* only step through photos the current filter is showing */
+      items = all.filter(function (x) { var li = x.closest('li'); return !li || !li.hidden; });
+      show(Math.max(0, items.indexOf(el)));
       lb.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
@@ -114,9 +117,23 @@
       if (opener && opener.focus) opener.focus();
     };
 
-    items.forEach(function (el, i) {
-      el.addEventListener('click', function () { open(i); });
+    all.forEach(function (el) {
+      el.addEventListener('click', function () { open(el); });
     });
+
+    /* gallery filters */
+    var filters = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var applyFilter = function (key) {
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === key ? 'true' : 'false'); });
+      document.querySelectorAll('.gallery li').forEach(function (li) {
+        li.hidden = key !== 'all' && (' ' + li.getAttribute('data-tags') + ' ').indexOf(' ' + key + ' ') === -1;
+      });
+    };
+    filters.forEach(function (b) {
+      b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+    });
+    var brand = new URLSearchParams(window.location.search).get('brand');
+    if (brand && filters.some(function (b) { return b.getAttribute('data-filter') === brand; })) applyFilter(brand);
     closeBtn.addEventListener('click', close);
     lb.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
     lb.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
