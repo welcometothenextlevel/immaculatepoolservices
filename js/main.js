@@ -228,25 +228,27 @@
       });
       if (firstBad) { firstBad.focus(); return; }
 
-      var label = submit.textContent;
-      submit.disabled = true;
-      submit.textContent = 'Sending…';
+      var val = function (n) { var el = form.elements[n]; return el ? el.value.trim() : ''; };
+      var lines = [
+        'Hi Kyle, I would like a quote.',
+        '',
+        'Name: ' + val('name'),
+        'Phone: ' + val('phone'),
+        'Email: ' + val('email'),
+        'Suburb: ' + val('suburb'),
+        'Service: ' + val('service')
+      ];
+      if (val('message')) lines.push('', val('message'));
+      var url = 'https://wa.me/61467667676?text=' + encodeURIComponent(lines.join('\n'));
 
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Form error');
-        form.hidden = true;
-        success.classList.add('is-shown');
-        success.focus();
-      }).catch(function () {
-        status.className = 'form-status is-error';
-        status.innerHTML = 'Sorry, that didn’t send. Please try again, or call Kyle on <a href="tel:0467667676">0467 667 676</a>.';
-        submit.disabled = false;
-        submit.textContent = label;
-      });
+      var again = success.querySelector('.wa-again');
+      if (again) again.href = url;
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
+
+      form.hidden = true;
+      success.classList.add('is-shown');
+      success.focus();
     });
   });
 
