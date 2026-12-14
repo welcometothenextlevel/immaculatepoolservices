@@ -252,6 +252,62 @@
     });
   });
 
+  /* ---------- Google reviews (live when configured) ---------- */
+  (function () {
+    var cfg = window.SITE_CONFIG || {};
+    var id = (cfg.googlePlaceId || '').trim();
+    if (!id) return;
+    var enc = encodeURIComponent(id);
+    document.querySelectorAll('[data-g-write]').forEach(function (a) {
+      a.href = 'https://search.google.com/local/writereview?placeid=' + enc;
+    });
+    document.querySelectorAll('[data-g-all]').forEach(function (a) {
+      a.href = 'https://search.google.com/local/reviews?placeid=' + enc;
+    });
+    var key = (cfg.googleApiKey || '').trim();
+    var list = document.querySelector('[data-g-reviews]');
+    if (!key || !window.fetch) return;
+    fetch('https://places.googleapis.com/v1/places/' + enc + '?languageCode=en', {
+      headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,reviews' }
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (d.rating) document.querySelectorAll('[data-g-rating]').forEach(function (el) { el.textContent = d.rating.toFixed(1); });
+        if (d.userRatingCount) document.querySelectorAll('[data-g-count]').forEach(function (el) { el.textContent = d.userRatingCount; });
+        if (!list || !d.reviews) return;
+        var good = d.reviews.filter(function (rv) { return rv.rating >= 4 && rv.text && rv.text.text; });
+        if (!good.length) return;
+        var tpl = list.querySelector('.review-li');
+        var stars = tpl ? tpl.querySelector('.stars') : null;
+        var frag = document.createDocumentFragment();
+        good.forEach(function (rv) {
+          var li = document.createElement('li'); li.className = 'review-li';
+          var fig = document.createElement('figure'); fig.className = 'review';
+          if (stars) {
+            var st = stars.cloneNode(true), n = Math.round(rv.rating);
+            st.setAttribute('aria-label', n + ' out of 5 stars');
+            Array.prototype.slice.call(st.children, n).forEach(function (x) { x.remove(); });
+            fig.appendChild(st);
+          }
+          var bq = document.createElement('blockquote');
+          rv.text.text.split(/\n+/).forEach(function (t) { var p = document.createElement('p'); p.textContent = t; bq.appendChild(p); });
+          var cap = document.createElement('figcaption');
+          var who = ((rv.authorAttribution && rv.authorAttribution.displayName) || 'Google user').split(' ')[0];
+          cap.appendChild(document.createTextNode(who));
+          var sp = document.createElement('span'); sp.textContent = rv.relativePublishTimeDescription || 'Google review';
+          cap.appendChild(sp);
+          fig.appendChild(bq); fig.appendChild(cap); li.appendChild(fig); frag.appendChild(li);
+        });
+        /* keep the hand-copied reviews after the live ones, skipping any duplicates */
+        var seen = good.map(function (rv) { return rv.text.text.slice(0, 40); });
+        Array.prototype.forEach.call(list.querySelectorAll('.review-li'), function (li) {
+          var t = li.querySelector('blockquote').textContent.trim().slice(0, 40);
+          if (seen.some(function (x) { return x.trim() === t; })) li.remove();
+        });
+        list.insertBefore(frag, list.firstChild);
+        list.scrollLeft = 0;
+      }).catch(function () { /* keep the reviews already on the page */ });
+  })();
+
   /* ---------- Footer year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();

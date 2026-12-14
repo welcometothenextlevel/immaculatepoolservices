@@ -486,3 +486,7 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
   .header-call { padding: 11px 18px; }
   .header-inner { gap: 18px; }
 }
+
+/* Reviews actions + email */
+.reviews-foot { display: flex; flex-wrap: wrap; gap: 12px; }
+.footer-email { display: inline-block; padding: 12px 0; color: #fff; word-break: break-all; }
