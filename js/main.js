@@ -28,7 +28,7 @@
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 1060) setNav(false);
+      if (window.innerWidth >= 1100) setNav(false);
     });
   }
 
@@ -55,7 +55,7 @@
     var next = document.querySelector('[data-slide="next"]');
     var step = function () {
       var card = track.querySelector('.review');
-      return card ? card.getBoundingClientRect().width + 16 : 300;
+      return card ? card.getBoundingClientRect().width + 14 : 300;
     };
     var update = function () {
       if (!prev || !next) return;
@@ -170,29 +170,29 @@
     }, { passive: true });
   }
 
-  /* ---------- Quote form ---------- */
-  var form = document.getElementById('quote-form');
-  if (form) {
+  /* ---------- Quote forms (home + contact) ---------- */
+  var rules = {
+    name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
+    phone: function (v) { return v.replace(/\D/g, '').length >= 8 ? '' : 'Please enter a phone number we can reach you on.'; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'; },
+    suburb: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your suburb.'; },
+    service: function (v) { return v ? '' : 'Please choose the service you need.'; }
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-quote]'), function (form) {
+    var card = form.parentNode;
+    var status = card.querySelector('.form-status');
+    var success = card.querySelector('.form-success');
+    var submit = form.querySelector('button[type="submit"]');
+
     /* preselect the service when arriving from a "quote" button, e.g. contact.html?service=heaters */
     var wanted = new URLSearchParams(window.location.search).get('service');
-    var select = form.querySelector('#service');
+    var select = form.elements.service;
     if (wanted && select) {
       Array.prototype.forEach.call(select.options, function (o) {
         if (o.getAttribute('data-key') === wanted) select.value = o.value;
       });
     }
-
-    var status = document.getElementById('form-status');
-    var success = document.getElementById('form-success');
-    var submit = form.querySelector('button[type="submit"]');
-
-    var rules = {
-      name: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your name.'; },
-      phone: function (v) { return v.replace(/\D/g, '').length >= 8 ? '' : 'Please enter a phone number we can reach you on.'; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email address.'; },
-      suburb: function (v) { return v.trim().length >= 2 ? '' : 'Please enter your suburb.'; },
-      service: function (v) { return v ? '' : 'Please choose the service you need.'; }
-    };
 
     var check = function (input) {
       var rule = rules[input.name];
@@ -248,7 +248,7 @@
         submit.textContent = label;
       });
     });
-  }
+  });
 
   /* ---------- Footer year ---------- */
   var y = document.getElementById('year');
