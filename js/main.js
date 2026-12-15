@@ -185,7 +185,7 @@
     var success = card.querySelector('.form-success');
     var submit = form.querySelector('button[type="submit"]');
 
-    /* preselect the service when arriving from a "quote" button, e.g. contact.html?service=heaters */
+    /* preselect the service when arriving from a "quote" button, e.g. contact?service=heaters */
     var wanted = new URLSearchParams(window.location.search).get('service');
     var select = form.elements.service;
     if (wanted && select) {
