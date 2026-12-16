@@ -490,3 +490,22 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
 /* Reviews actions + email */
 .reviews-foot { display: flex; flex-wrap: wrap; gap: 12px; }
 .footer-email { display: inline-block; padding: 12px 0; color: #fff; word-break: break-all; }
+
+/* Location pages */
+.area-hero .crumbs { margin-bottom: 18px; }
+.area-photo { margin: 0; }
+.area-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--navy); }
+.faq { display: grid; border-top: 2px solid var(--ink); }
+.faq-item { padding: 22px 0 24px; border-bottom: 1px solid var(--line); }
+.faq-item h3 { font-size: 1.2rem; margin: 0 0 8px; }
+.faq-item p { margin: 0; color: var(--muted); max-width: 38em; }
+.faq-item a { color: var(--blue-deep); display: inline-block; padding: 10px 0; margin: -10px 0; }
+.run li.go { padding-top: 1px; padding-bottom: 1px; }
+.run a { color: inherit; display: inline-block; padding: 9px 0; text-decoration: underline; text-decoration-color: rgba(61,184,234,.55); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.run a:hover { text-decoration-color: var(--sky); }
+@media (min-width: 900px) {
+  .area-hero .hero-grid { align-items: center; }
+  .area-photo img { aspect-ratio: 1 / 1; }
+  .faq { grid-template-columns: 1fr 1fr; column-gap: 56px; border-top: 0; }
+  .faq-item { border-top: 2px solid var(--ink); border-bottom: 0; padding: 22px 0 30px; }
+}
