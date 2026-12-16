@@ -509,3 +509,6 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
   .faq { grid-template-columns: 1fr 1fr; column-gap: 56px; border-top: 0; }
   .faq-item { border-top: 2px solid var(--ink); border-bottom: 0; padding: 22px 0 30px; }
 }
+
+/* hipages reviews */
+.review-src { margin: 0; font: 600 0.6875rem/18px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--blue-deep); }
