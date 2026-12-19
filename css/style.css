@@ -282,6 +282,7 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
 
 /* Two column prose + figure */
 .duo { display: grid; gap: 30px; align-items: center; }
+.duo--top { align-items: start; }
 .duo figure { margin: 0; }
 .duo figure img { width: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
 .duo figure.wide img { aspect-ratio: 4 / 3; }
@@ -489,7 +490,7 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
 
 /* Reviews actions + email */
 .reviews-foot { display: flex; flex-wrap: wrap; gap: 12px; }
-.footer-email { display: inline-block; padding: 12px 0; color: #fff; word-break: break-all; }
+.footer-email { display: inline-block; padding: 12px 0; color: #fff; overflow-wrap: anywhere; }
 
 /* Location pages */
 .area-hero .crumbs { margin-bottom: 18px; }
@@ -518,3 +519,10 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
 .area-links span { font: 600 0.75rem/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); width: 100%; }
 .area-links a { display: inline-block; padding: 11px 0; font-weight: 600; color: var(--blue-deep); }
 @media (min-width: 900px) { .area-links span { width: auto; } }
+
+/* Suburb lists on regional pages */
+.suburb-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.suburb-list li { padding: 10px 0 10px 20px; position: relative; border-top: 1px solid var(--line); }
+.suburb-list li::before { content: ""; position: absolute; left: 0; top: 1.15em; width: 8px; height: 8px; background: var(--blue); }
+@media (min-width: 640px) { .suburb-list { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .suburb-list { grid-template-columns: repeat(4, 1fr); } }
