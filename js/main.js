@@ -241,6 +241,10 @@
       if (val('message')) lines.push('', val('message'));
       var url = 'https://wa.me/61467667676?text=' + encodeURIComponent(lines.join('\n'));
 
+      if (typeof window.IPS_TRACK_QUOTE_SUBMIT === 'function') {
+        window.IPS_TRACK_QUOTE_SUBMIT(form);
+      }
+
       var again = success.querySelector('.wa-again');
       if (again) again.href = url;
       var win = window.open(url, '_blank');
