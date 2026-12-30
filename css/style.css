@@ -70,6 +70,8 @@ h3 { font-size: clamp(1.2rem, 3.4vw, 1.45rem); line-height: 1.15; letter-spacing
 
 .lead { font-size: 1.1563rem; line-height: 1.58; color: var(--muted); max-width: 38em; }
 .section--ink .lead { color: #b9c9d4; }
+.section--ink .lead a { color: #8fd6f0; }
+.section--ink .lead a:hover { color: #fff; }
 .section-head { margin-bottom: 34px; max-width: 48em; }
 .section-head--split { max-width: none; display: grid; gap: 16px; }
 
